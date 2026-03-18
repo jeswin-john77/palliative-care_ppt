@@ -1,0 +1,1030 @@
+\documentclass[10pt]{beamer}
+
+\usetheme{Warsaw}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{ragged2e}
+
+% --------- FONT IMPROVEMENT ----------
+\usefonttheme{professionalfonts}
+\usepackage{lmodern}
+
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+
+\linespread{1.15}
+% -------------------------------------
+
+% --------- FIX SPACING ----------
+\setbeamersize{text margin left=0.4cm, text margin right=0.2cm}
+% --------------------------------
+
+% Remove header
+\setbeamertemplate{headline}{}
+
+% Footer
+\setbeamertemplate{footline}{
+\leavevmode%
+\hbox{%
+\begin{beamercolorbox}[wd=.33\paperwidth,ht=2.7ex,dp=1ex,left]{author in head/foot}%
+\hspace{0.3cm}Group12
+\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.34\paperwidth,ht=2.7ex,dp=1ex,center]{title in head/foot}%
+AI-Based Palliative Care
+\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.33\paperwidth,ht=2.7ex,dp=1ex,right]{date in head/foot}%
+\insertframenumber / \inserttotalframenumber\hspace{0.3cm}
+\end{beamercolorbox}}%
+}
+
+\setbeamertemplate{navigation symbols}{}
+
+\title{AI-Based Palliative Care Support System}
+\author{}
+\date{}
+
+\begin{document}
+
+%================ TITLE PAGE ====================
+\begin{frame}
+\centering
+\includegraphics[width=2.7cm]{img/vjec.jpg}
+
+\vspace{0.2cm}
+\textbf{Department of Computer Science and Engineering}\\
+Vimal Jyothi Engineering College\\
+Chemperi
+
+\vspace{0.4cm}
+
+\begin{tikzpicture}
+\node[fill=blue!70,rounded corners=6pt,
+minimum width=11cm,
+minimum height=1.2cm,
+text=white,font=\Large\bfseries]
+{AI-Based Palliative Care Support System};
+\end{tikzpicture}
+
+\vspace{0.5cm}
+
+\begin{minipage}{0.48\textwidth}
+\textbf{MEMBERS:}\\
+VYSHAK VINOD K (VML23CS243)\\
+DEVANGITH P R (VML23CS094)\\
+JESWIN JOHN (VML23CS126)\\
+SWAROOP SIJI (VML23CS229)
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\raggedleft
+\textbf{GUIDE:}\\
+Ms. NAFIA FATHIMA
+\end{minipage}
+\end{frame}
+
+%================ OUTLINE ====================
+\begin{frame}{OUTLINE}
+\begin{enumerate}
+\item Introduction
+\item Problem Definition
+\item Survey
+\item Objectives
+\item Feasibility Study
+\item Requirement Specification
+\item Proposed System
+\item System Modules
+\item Architecture Diagram
+\item Use Case Diagram
+\item Data Flow Diagram
+\item ER Diagram
+\item Gantt Chart
+\item Implementation
+\item Conclusion
+\item References
+\end{enumerate}
+\end{frame}
+%================ INTRODUCTION ====================
+\begin{frame}{INTRODUCTION}
+\begin{itemize}
+\item Palliative care aims to improve comfort and quality of life for patients suffering from serious illnesses.
+\item It provides physical care, emotional support, and psychological help to both patients and families.
+\item Many patients prefer home-based treatment instead of long hospital stays.
+\item Caregivers often lack medical knowledge to properly evaluate symptoms.
+\item Incorrect symptom assessment can cause delays in treatment and increase risks.
+\item Artificial Intelligence helps analyze patient data and support medical decisions.
+\item Digital systems improve communication between caregivers and doctors.
+\end{itemize}
+\end{frame}
+
+%================ PROBLEM ====================
+\begin{frame}{PROBLEM DEFINITION}
+\begin{itemize}
+\item No automated system exists to predict symptom severity.
+\item Patient records are maintained manually, leading to possible data loss.
+\item Caregivers do not know nurse availability in advance.
+\item Equipment availability is unclear and checked manually.
+\item No instant medical guidance is available.
+\item No centralized platform to manage all services.
+\end{itemize}
+\end{frame}
+
+%================ SURVEY ====================
+\begin{frame}{SURVEY}
+\begin{itemize}
+\item Survey conducted among caregivers and palliative staff.
+\item Many caregivers struggle to identify symptom severity.
+\item Most expressed need for quick medical guidance.
+\item Simple web-based system was preferred.
+\item Nurse availability display is required.
+\item Majority supported AI-based solution.
+\end{itemize}
+\end{frame}
+
+%================ OBJECTIVES ====================
+\begin{frame}{OBJECTIVES}
+\begin{itemize}
+\item Develop a user-friendly web platform.
+\item Automate symptom severity prediction using ML.
+\item Maintain centralized patient records.
+\item Display nurse availability and schedules.
+\item Enable service and equipment booking.
+\item Provide chatbot-based assistance.
+\item Offer admin monitoring dashboard.
+\end{itemize}
+\end{frame}
+
+%================ FEASIBILITY STUDY ====================
+\begin{frame}{FEASIBILITY STUDY}
+\begin{itemize}
+\item \textbf{Technical Feasibility} System uses Python, Flask, SQLite, and ML libraries which are easily available.
+\item \textbf{Economic Feasibility} Open-source tools are used, so development cost is minimal.
+\item \textbf{Operational Feasibility} System is simple and easy for caregivers, nurses, and admin to use.
+\item \textbf{Schedule Feasibility} Project can be completed within the given academic time frame.
+\end{itemize}
+\end{frame}
+
+%================ FUNCTIONAL REQUIREMENTS ====================
+\begin{frame}{FUNCTIONAL REQUIREMENTS}
+\begin{itemize}
+\item User registration and login.
+\item Enter patient symptoms.
+\item Automatic severity prediction.
+\item View nurse availability.
+\item Book services and equipment.
+\item Chatbot support.
+\item Admin management.
+\end{itemize}
+\end{frame}
+
+%================ NON FUNCTIONAL REQUIREMENTS ====================
+\begin{frame}{NON-FUNCTIONAL REQUIREMENTS}
+\begin{itemize}
+\item Easy-to-use interface.
+\item Fast response time.
+\item Secure storage of patient data.
+\item Reliable system operation.
+\item Scalable architecture.
+\item Data privacy and security.
+\end{itemize}
+\end{frame}
+
+%================ FRONTEND ====================
+\begin{frame}{PROPOSED SYSTEM – FRONTEND}
+\begin{itemize}
+\item Web interface developed using HTML, CSS, and Bootstrap.
+\item Allows caregivers to enter symptoms.
+\item Displays prediction results.
+\item Shows booking options and chatbot.
+\end{itemize}
+\end{frame}
+
+%================ BACKEND ====================
+\begin{frame}{PROPOSED SYSTEM – BACKEND}
+\begin{itemize}
+\item Backend developed using Flask.
+\item Handles all user requests.
+\item Stores data in SQLite database.
+\item Connects frontend with ML model.
+\end{itemize}
+\end{frame}
+
+%================ AI LAYER ====================
+\begin{frame}{PROPOSED SYSTEM – AI PROCESSING LAYER}
+\begin{itemize}
+\item ML model built using Scikit-learn.
+\item Trained using patient datasets.
+\item Takes symptom inputs.
+\item Predicts severity: mild, moderate, severe.
+\item Sends result to backend.
+\end{itemize}
+\end{frame}
+
+%================ MODULES ====================
+\begin{frame}{SYSTEM MODULES}
+\begin{itemize}
+\item Caregiver Module – Allows caregivers to enter symptoms and view results.
+\item ML Prediction Module – Performs symptom severity classification.
+\item Booking Module – Manages service and equipment bookings.
+\item Nurse Availability Module – Displays nurse schedules and availability.
+\item Equipment Module – Tracks medical equipment status.
+\item Chatbot Module – Provides automated guidance to users.
+\item Admin Module – Manages users and monitors system activity.
+\end{itemize}
+\end{frame}
+
+%================ ARCHITECTURE ====================
+\begin{frame}{ARCHITECTURE DIAGRAM}
+\centering
+\includegraphics[width=10cm]{architecturee.jpg}
+\end{frame}
+
+%================ USE CASE ====================
+\begin{frame}{USE CASE DIAGRAM}
+\centering
+\includegraphics[width=10cm]{usecases.jpg}
+\end{frame}
+
+%================ DFD ====================
+\begin{frame}{DATA FLOW DIAGRAM (LEVEL 0)}
+\centering
+\includegraphics[width=12cm]{dfd.jpg}
+\end{frame}
+
+%================ DFD EXTRA ====================
+\begin{frame}{LEVEL 1}
+\centering
+\includegraphics[width=12cm]{dfdone.jpg}
+\end{frame}
+%================ ER ====================
+\begin{frame}{ER DIAGRAM}
+\centering
+\includegraphics[width=10cm]{er.jpg}
+\end{frame}
+
+%================ GANTT ====================
+\begin{frame}{GANTT CHART}
+\centering
+\includegraphics[width=10cm]{gantt.jpg}
+\end{frame}
+
+
+%================ IMPLEMENTATION ====================
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+    \textbf{\underline{LOG IN MODULE}}
+
+\item Input fields include username, password, and role selection.
+\item Role-based registration allows users to choose Caregiver or Nurse.
+\item Form validation ensures all required fields are filled correctly.
+\item Backend implemented using Flask to handle registration requests.
+\item User data stored securely in SQLite database.
+\item Passwords are encrypted using hashing techniques.
+\item After successful registration, user is redirected to login page.
+
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION img ====================
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.8\textwidth}
+\includegraphics[width=\textwidth]{home.png}
+\includegraphics[width=\textwidth]{login.png}
+\end{columns}
+
+\end{frame}
+%================ IMPLEMENTATION of dashboard ====================
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{CAREGIVER DASHBOARD}}
+\begin{itemize}
+
+\item Provides a centralized interface for caregivers to manage patient care.
+\item Displays Patient Comfort Score based on daily health logs.
+\item Includes Daily Well-being Status (Mood, Sleep, Tasks completed).
+\item Provides quick access to system modules like AI Prediction, Book Service, and Ambulance.
+\item Includes Nurse Availability and Equipment Availability sections.
+\item Allows access to AI Chatbot and Tutorials for guidance.
+\item Displays patient vitals graph such as heart rate, oxygen saturation, and blood pressure.
+\item Includes "Update Stats" option to record daily patient data.
+\item SOS emergency button available for quick emergency action.
+\item User-friendly and visually interactive dashboard design.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+%================ IMPLEMENTATION of dashboard img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.8\textwidth}
+\includegraphics[width=\textwidth]{dashboard1.png}
+\includegraphics[width=\textwidth]{dashboard2.png}
+\end{columns}
+
+\end{frame}
+
+
+%================ IMPLEMENTATION of ai prediction ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{AI PREDICTION}}
+\begin{itemize}
+
+\item Allows caregivers to assess patient condition using symptom inputs.
+\item Input parameters include pain, fatigue, nausea, depression, and appetite loss.
+
+\item Data is sent to backend for processing using a Machine Learning model.
+\item Random Forest algorithm is used for severity prediction.
+\item Predicts condition as Mild, Moderate, or Severe.
+\item Displays severity level along with individual symptom scores.
+\item Generates recommended care actions based on prediction.
+
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of ai prediction img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.8\textwidth}
+\includegraphics[width=\textwidth]{ai1.png}
+\includegraphics[width=\textwidth]{ai2.png}
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of BOOK SERVICE ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{BOOK SERVICE}}
+\begin{itemize}
+
+\item Allows caregivers to request healthcare services for patients.
+
+\item Input field provided to enter patient name.
+
+\item Available services include Nursing Care, Doctor Visit, Physiotherapy, and Medication Support.
+
+\item Booking request is sent to backend using Flask.
+\item Data is stored in SQLite database with booking details.
+\item Booking status is maintained (e.g., pending or confirmed).
+\item Admin can view and manage booking requests.
+
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of BOOK SERVICE img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{bookservice.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of MY BOOKING ====================
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{MY BOOKINGS}}
+\begin{itemize}
+
+\item Allows caregivers to view all previously requested services.
+\item Displays total number of bookings made by the user.
+
+\item Shows details such as patient name, selected service, and booking date.
+\item Displays booking status (e.g., pending, confirmed).
+\item Retrieves booking data from SQLite database.
+
+\item Helps users track and manage their service requests.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of MY BOOKING img====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{mybooking.png}
+
+\end{columns}
+
+\end{frame}
+
+
+%================ IMPLEMENTATION of ambulance  ====================
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{AMBULANCE MODULE}}
+\begin{itemize}
+
+\item Provides quick access to emergency ambulance services.
+\item Displays list of ambulances with vehicle number and driver details.
+\item Shows availability status (Available / Busy) for each ambulance.
+\item Includes emergency contact number for direct communication.
+
+\item Data is fetched from the backend database using Flask.
+\item Ensures fast response during critical situations.
+
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of ambulance img  ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{ambulance.png}
+
+\end{columns}
+
+\end{frame}
+
+
+%================ IMPLEMENTATION of NURSE AVILABILITY  ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{NURSE AVAILABILITY}}
+\begin{itemize}
+
+\item Displays list of nurses along with their availability status.
+\item Shows whether each nurse is Available or Not Available.
+\item Includes "Book Now" button to request nursing service.
+\item Helps caregivers quickly identify available nurses.
+\item Data is managed and updated by admin.
+\item Information is retrieved from SQLite database using Flask.
+
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of NURSE AVILABILITY img  ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{nurseavail.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of equpment avilability  ====================
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{EQUIPMENT AVAILABILITY}}
+\begin{itemize}
+
+\item Displays list of medical equipment with quantity and availability status.
+\item Includes items such as oxygen cylinders, wheelchairs, hospital beds, and syringe kits.
+\item Shows available stock and out-of-stock status for each item.
+\item Includes "Book Now" option to request available equipment.
+\item Return date selection is included for equipment usage.
+\item Data is managed and updated by admin.
+\item Information is retrieved from SQLite database using Flask.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of equpment avilability  img ====================
+
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{equipment.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of chat bot  ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{AI CHATBOT}}
+\begin{itemize}
+
+\item Provides instant assistance to caregivers through a chat interface.
+\item Allows users to ask questions related to patient care and symptoms.
+\item Responds with predefined rule-based guidance and instructions.
+\item Offers suggestions for common conditions like fever, pain, and care routines.
+\item Can guide users to take appropriate actions in emergency situations.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of chat bot img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.8\textwidth}
+\includegraphics[width=\textwidth]{chatbot1.png}
+\includegraphics[width=\textwidth]{chatbot2.png}
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of tutorials  ====================
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{TUTORIALS}}
+\begin{itemize}
+
+\item Provides educational video content related to patient care.
+\item Includes tutorials for using medical equipment and caregiving techniques.
+\item Covers topics such as oxygen cylinder usage, hospital bed adjustment, and bedsore prevention.
+\item Videos are embedded for easy viewing within the website.
+\item Helps caregivers learn proper care procedures at home.
+\item Improves awareness and reduces caregiving errors.
+
+
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of tutorials img ====================
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{tutorial.png}
+
+\end{columns}
+
+\end{frame}
+
+
+%================ IMPLEMENTATION of nurse dashboard ====================
+
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{NURSE DASHBOARD}}
+\begin{itemize}
+
+\item Provides a dedicated interface for nurses to manage assigned tasks.
+\item Displays current patient assignments with service type and caregiver details.
+\item Shows appointment status and allows access to clinical view.
+\item Includes live availability toggle (Available / Not Available).
+\item Helps nurses update their working status in real time.
+\item Provides access to equipment hub for checking medical equipment stock.
+\item Includes skills refresher section for training and guidance.
+\item Enables nurses to efficiently manage daily responsibilities.
+\item User-friendly and role-specific dashboard design.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of nurse dashboard img ====================
+
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{nursedashboard.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of nurse CURRENT ASSIGNMENTS ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{CURRENT ASSIGNMENTS \& CLINICAL VIEW}}
+\begin{itemize}
+
+\item Displays assigned patients along with service type and caregiver details.
+\item Shows appointment status and allows access to clinical monitoring.
+\item Provides "Clinical View" option to open detailed patient monitoring page.
+\item Includes sections such as Vitals, Medications, and Exercise/Rehabilitation.
+\item Displays clinical metrics like heart rate, oxygen saturation, and blood pressure.
+\item Allows nurses to update patient vitals in real time.
+\item Helps in continuous monitoring and better patient care.
+\item Ensures organized handling of assigned cases.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of nurse CURRENT ASSIGNMENTS img====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{currntass.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of EQUIPMENT HUB====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{EQUIPMENT HUB}}
+\begin{itemize}
+
+\item Provides nurses access to available medical equipment resources.
+\item Displays list of equipment such as oxygen cylinders, wheelchairs, and hospital beds.
+\item Shows quantity and availability status of each item.
+\item Indicates stock status (Available / Out of Stock).
+\item Helps nurses check equipment availability before service.
+\item Improves coordination between caregivers and resource management.
+\item Ensures efficient utilization of medical equipment.
+\item Data is retrieved from SQLite database using Flask backend.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+
+%================ IMPLEMENTATION of EQUIPMENT HUB img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{equhub.png}
+
+\end{columns}
+
+\end{frame}
+
+
+%================ IMPLEMENTATION of skill hub ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{SKILLS REFRESHER}}
+\begin{itemize}
+
+\item Provides training and guidance for nurses through tutorial videos.
+\item Includes topics such as equipment usage and patient care techniques.
+\item Allows nurses to access educational content directly from dashboard.
+\item Helps improve clinical knowledge and caregiving skills.
+\item Includes "Watch Tutorials" option for quick access to videos.
+\item Supports continuous learning and skill development.
+\item Content is managed by admin through tutorials module.
+\item Ensures better quality of patient care.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of skill hub img====================
+
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{skilhub.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of admin dashboard ====================
+
+\begin{frame}{IMPLEMENTATION }
+\begin{itemize}
+
+\item \textbf{\underline{ADMIN DASHBOARD}}
+\begin{itemize}
+
+\item Provides centralized control for managing the entire system.
+\item Displays pending approvals for service and equipment requests.
+\item Shows total number of registered users.
+\item Displays total active bookings in the system.
+\item Includes option to review and approve pending requests.
+\item Allows admin to view all booking details.
+\item Includes equipment tracking and stock management.
+\item Displays ambulance fleet information and availability.
+\item Provides access to care tutorials management.
+\item Helps monitor and manage system operations efficiently.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of admin dashboard img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.8\textwidth}
+\includegraphics[width=\textwidth]{adm1.png}
+\includegraphics[width=\textwidth]{adm2.png}
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of pending approvals ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{PENDING APPROVALS}}
+\begin{itemize}
+
+\item Displays all service and equipment booking requests awaiting approval.
+\item Separates requests into Service Requests and Equipment Requests.
+\item Shows details such as patient name, service type, caregiver, and schedule date.
+\item Provides action options to approve or reject requests.
+\item Allows admin to assign or confirm booking schedules.
+\item Updates booking status based on admin decision.
+\item Ensures controlled and verified service allocation.
+\item Helps manage workflow efficiently and avoid conflicts.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of pending approvals img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.8\textwidth}
+\includegraphics[width=\textwidth]{pend1.png}
+\includegraphics[width=\textwidth]{pend2.png}
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of view all booking ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{VIEW ALL BOOKINGS}}
+\begin{itemize}
+
+\item Displays complete list of all service bookings in the system.
+\item Shows details such as patient name, service type, and caregiver.
+\item Includes booking schedule information (date or status).
+\item Displays booking status (Approved / Rejected).
+\item Provides option to delete booking records if required.
+\item Helps admin monitor all service requests in one place.
+\item Data is retrieved from SQLite database using Flask.
+\item Ensures proper tracking and management of bookings.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of view all booking img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{viewbooking.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of mange users ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{MANAGE USERS}}
+\begin{itemize}
+
+\item Displays list of all registered users in the system.
+\item Shows user details such as ID, username, and role.
+\item Provides option to edit user details.
+\item Allows admin to delete user accounts if required.
+\item Helps in maintaining and controlling user access.
+\item Data is retrieved from SQLite database using Flask.
+\item Ensures proper user management and system security.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of mange users img====================
+
+
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{manageuser.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of equipment tracking ====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{EQUIPMENT TRACKER}}
+\begin{itemize}
+
+\item Tracks usage and return status of medical equipment.
+\item Displays item details such as equipment name and caregiver.
+\item Shows borrowing date and return status of each item.
+\item Indicates whether equipment is "In Use" or "Returned".
+\item Helps monitor equipment allocation and availability.
+\item Includes reminder/notes feature for follow-up actions.
+\item Allows admin to manage equipment lifecycle efficiently.
+\item Data is retrieved from SQLite database using Flask.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of equipment tracking img ====================
+
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{equipmentrack.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of ambulance fleet ====================
+
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{AMBULANCE FLEET}}
+\begin{itemize}
+
+\item Displays list of all ambulances in the system.
+\item Shows details such as vehicle number, driver name, and contact number.
+\item Indicates availability status (Available / Busy) for each ambulance.
+\item Allows admin to update ambulance status in real time.
+\item Provides option to add new ambulance records.
+\item Helps manage emergency transport resources efficiently.
+\item Ensures quick allocation during emergency situations.
+\item Data is managed through Flask backend and stored in SQLite database.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of ambulance fleet img ====================
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{ambulancefleet.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ IMPLEMENTATION of care tutorial====================
+
+\begin{frame}{IMPLEMENTATION}
+\begin{itemize}
+
+\item \textbf{\underline{CARE TUTORIALS}}
+\begin{itemize}
+
+\item Allows admin to manage caregiving tutorial videos.
+\item Provides option to add new tutorial videos using title and YouTube link.
+\item Displays list of available tutorials with preview links.
+\item Supports opening videos directly through embedded links.
+\item Allows admin to delete tutorials when required.
+\item Helps keep educational content updated for caregivers.
+\item Ensures easy access to training resources.
+\item Data is managed using Flask backend and stored in SQLite database.
+
+\end{itemize}
+
+\end{itemize}
+\end{frame}
+
+%================ IMPLEMENTATION of care tutorial img ====================
+
+
+\begin{frame}{IMPLEMENTATION}
+
+\begin{columns}
+
+\column{0.9\textwidth}
+\includegraphics[width=\textwidth]{caretutorial.png}
+
+\end{columns}
+
+\end{frame}
+
+%================ CONCLUSION ====================
+\begin{frame}{CONCLUSION}
+\begin{itemize}
+\item Improves home-based palliative care quality.
+\item Enables early risk detection.
+\item Reduces caregiver workload.
+\item Improves healthcare coordination.
+\item Supports digital healthcare growth.
+\end{itemize}
+\end{frame}
+
+%================ REFERENCES ====================
+\begin{frame}{REFERENCES}
+\begin{itemize}
+\item World Health Organization (WHO)
+\item www.ieee.org
+\item www.geeksforgeeks.org
+\end{itemize}
+\end{frame}
+
+\end{document} 
